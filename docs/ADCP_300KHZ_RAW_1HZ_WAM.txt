@@ -1,0 +1,171 @@
+;-----------------------------------------------------------------------------\
+; ADCP Command File for raw (Beam coordinates) single ping Currents
+; 50 bins, each 2 m. Pinging at 1Hz
+;
+; ADCP type:     300 KHz Workhorse
+; 
+; NOTE:  Any line beginning with a semicolon in the first 
+;        column is treated as a comment and is ignored by 
+;        the WHAM software.
+;
+; Modified Last: 04FEB2026 by Johan Edholm, UGOT
+;----------------------------------------------------------------------------/
+
+
+; ----------- Bottom Track Commands ----------- 
+
+; Evaluation Amplitude Min (1-255)
+BA30
+; High Bandwidth Maximum Depth (dm)
+BB0060          
+; Correlation Magnitude Min (0-255)
+BC220
+; Delay RE-Acquire (# Ensembles)
+BD000           
+; Max Error Velocity (mm/s)
+BE1000          
+; Depth Guess (0=Auto, 1-65535 = dm)
+BF00000         
+; Gain Switch Depth (0-999 meters)
+BI005           
+; Bottom Blank (1-65535 = cm)
+BJ00000         
+; Layer Mode (0-Off, 1-On, 2-Lost, 3-No BT)
+BK0             
+; Layer:  Min Size (dm), Near (dm), Far (dm)
+BL040,0060,0100 
+; Mode (4 wo/PP, 5 w/PP, 6 M1, 7 Lag Hop)
+BM5             
+; Pings per Ensemble
+BP0             
+; Resolution (0 = 4%, 1 = 2%, 2 = 1%)
+BR0             
+; Clear Distance Travelled
+BS              
+; Maximum Depth (10-65535 dm)
+BX01000         
+; Coherent Ambiguity Velocity (cm/s radial)
+BZ004 
+
+
+; ----------- Control System Commands ----------- 
+
+; Baudrate, parity, stop bits
+CB811       
+; Choose External Devices (x;x;x x;x;x x;x;SBMC)
+CC000 000 000 
+; DATA output serial (controlled by WD if CD=000 000 000)
+CD000 000 000 
+; Flow Ctrl (EnsCyc;PngCyc;Binry;Ser;Rec) - SIO: CF11111	
+CF11110       
+; Suppress Banner
+CH0         
+; Instrument ID (0-255)
+CI000       
+; Sleep Enable (0 = No Sleep & No SelfDeploy, 1 = Sleep & SelfDeploy, 2 = No Sleep & SelfDeploy)
+CL1         
+; Save NVRAM To recorder (0 = ON, 1 = OFF)
+CN1         
+; PolledMode (1=ON, 0=OFF; BREAK resets)
+CP0         
+; Transmit Power (0=Low, 255=High)
+CQ255       
+; Trigger timeout (0 to 99999 milliseconds)
+CW250       
+; Trigger Enable (0 = OFF, 1 = ON)
+CX0          
+
+; ----------- Environmental Commands ----------- 
+;  EC, ED, EH, EP, ER, ET are overridden by ADCP using the transducer internal sensor
+
+; Heading Alignment (1/100 deg)
+EA00000
+; Heading Bias (1/100 deg)
+EB00000
+; Salinity (035 pp thousand)
+ES35
+; Coord Transform (Xform: Type, Tilts, 3 Bm, Map)
+EX00000
+; Sensor Source (C, D, H, P, R, S, T)
+EZ1111101
+
+; ----------- Clear the fault log ----------- 
+FC
+
+; ----------- Performance and Testing Commands ----------- 
+
+; Data stream select
+PD0
+
+; ----------- Recorder commands ----------- 
+
+; Erases/initialises recorder memory.
+RE ErAsE
+; Enables or Disables the deployment file increment.
+RI1
+; Sets the deployment name used for future deployments.
+RN  + ADCP_NAME
+
+; ----------- Timing Commands ----------- 
+
+; Time per Burst (hrs:min:sec.sec/100)
+TB00:00:00.00
+; Ensembles Per Burst (065535)
+TC0           
+; Time per Ensemble (hrs:min:sec.sec/100)
+TE00:00:01.00
+; Minimum time between pings in sec. TP=0 means that the ADCP adjusts TP so it TP*WP + processing_time = TE
+TP00:00.00
+; Buffer Output Period: (hh:mm:ss)
+TX00:00:00
+
+
+; ------ Water Profiling Commands ------ 
+; False Target Threshold (Max) (0255 counts)
+WA255,255
+; Bandwidth Control (0=Wid,1=Nar)
+WB0
+; Correlation Threshold
+WC0
+; Data Out (Vel;Cor;Amp PG;St;P0 P1;P2;P3)
+WD111 100 000
+; Error Velocity Threshold (05000 mm/s). NEED to be set super high like 9999
+WE0
+; Blank After Transmit (cm)  (WF0088 for 600kHz)
+WF0176
+; Clip Data Past Bottom (0=OFF,1=ON)
+WI0
+; Rcvr Gain Select (0=Low,1=High)
+WJ1
+; Mode 11,12 Depth Cell Size Override (cm) [0=Use WS]
+WK0000
+; Water Reference Layer: Begin Cell (0=OFF), End Cell. Should not affect data with 1 ping/ensemble
+WL0,1
+; Profiling mode (n = 1, 5, 8, 11, 12, and 15)
+WM1
+; Number of depth cells (1255)
+WN050
+; Pings per Ensemble (016384)
+WP1
+; Sample Ambient Sound (0=OFF,1=ON)
+WQ0
+; Depth Cell Size (cm)
+WS0200
+; Transmit Length (cm) [0 = Depth Cell size (WS)]
+WT0000
+; Ping Weighting (0=Box,1=Triangle)
+WU0
+; Mode 1 Ambiguity Vel (cm/s radial)
+WV250
+; Mode 1 Pings before Mode 4 Reacquire
+WW004
+; Mode 5 Ambiguity Velocity (cm/s radial)
+WZ010
+
+
+; ----------- System settings ----------- 
+PS0
+PS3
+OL
+
+
